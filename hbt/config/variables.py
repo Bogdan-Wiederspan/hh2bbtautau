@@ -858,8 +858,20 @@ def add_variables(config: od.Config) -> None:
         x_title=r"Trigger weight",
     )
 
+
+
     # DNN outputs
     for proc in ["hh", "tt", "dy"]:
+        add_variable(
+            name=f"ce_benchmark_{proc}_fine",
+            expression=f"torch_ce_benchmark_{proc}",
+            binning=np.linspace(0.0, 0.8, 801).tolist() + np.linspace(0.8, 1.0, 1001)[1:].tolist(),
+            x_title=f"CE {proc.upper()} output",
+            aux={
+                "x_transformations": "equal_distance_with_indices",
+                }
+            )
+
         # outputs of the resonant pDNN at SM-like mass and spin values
         add_variable(
             name=f"res_pdnn_{proc}",

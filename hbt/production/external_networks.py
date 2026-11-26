@@ -492,6 +492,17 @@ class _external_dnn(Producer):
 
         return events
 
+class has_neutrinos(_external_dnn):
+    uses = _external_dnn.uses | {"reg_dnn_moe_nu*"}
+    require_producers = ["reg_dnn_moe"]
+
+    def update_features(self, cont, cat, events, phi_lep):
+        cont, cat = super().update_features(cont, cat, events, phi_lep)
+        # add regressed neutrinos
+        for num in ("1","2"):
+            for comp in ("px", "py", "pz"):
+                cont[f"nu{num}_{comp}"] = events[f"reg_dnn_moe_nu{num}_{comp}"]
+        return cont, cat
 
 class torch_test_dnn(_external_dnn):
     exposed = True
@@ -500,7 +511,8 @@ class torch_test_dnn(_external_dnn):
 class torch_simple_kl01(_external_dnn):
     exposed = True
 
-
+class torch_benchmark_ce_dnn(has_neutrinos):
+    exposed = True
 #
 # end-to-end model tests
 #

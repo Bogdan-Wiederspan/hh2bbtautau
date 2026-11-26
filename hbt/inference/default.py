@@ -773,3 +773,8 @@ default_bmult2_no_shifts = default_no_shifts.derive(
     "default_bmult2_no_shifts",
     cls_dict={"phasespaces": ["eq1b", "eq2b", "ge3b"]},
 )
+
+default_no_shifts.derive(
+    "default_CE_hh_benchmark_no_shifts",
+    cls_dict={"variable": "ce_benchmark_hh_fine"},
+)
